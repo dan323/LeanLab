@@ -8,8 +8,7 @@ import TopologicalAlgebra.Loop.Basic
 /-!
 # Ordered loops
 
-Ported from `OrderedLoop_ZF` in IsarMathLib (Copyright (C) 2021-2026 Slawomir Kolodynski),
-written multiplicatively.
+The loop operation is written multiplicatively.
 
 An ordered loop is `[UnitalQuasigroup α] [PartialOrder α] [IsOrderedLoop α]`. Because
 `IsOrderedLoop` gives Mathlib's monotonicity classes, lemmas such as `mul_le_mul'`,

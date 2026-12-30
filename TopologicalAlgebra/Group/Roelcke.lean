@@ -8,8 +8,6 @@ import Mathlib
 /-!
 # The Roelcke uniformity
 
-Ported from `TopologicalGroup_Uniformity_ZF` in IsarMathLib.
-
 In Mathlib's order on uniformities, smaller means finer. The Roelcke uniformity is the
 finest one coarser than both the left and the right uniformity, hence their supremum.
 -/

@@ -8,8 +8,6 @@ import Mathlib
 /-!
 # Uniform spaces through uniform covers
 
-Ported from `UniformSpace_ZF_1` in IsarMathLib (Copyright (C) Slawomir Kolodynski).
-
 A uniformity can be described by entourages, as in Mathlib's `UniformSpace`, or by the family of
 its uniform covers.
 

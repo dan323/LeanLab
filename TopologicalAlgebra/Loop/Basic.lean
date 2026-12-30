@@ -8,8 +8,7 @@ import Mathlib
 /-!
 # Quasigroups and loops
 
-Ported from `Quasigroup_ZF` and `Loop_ZF` in IsarMathLib. The definitions are a first
-proposal: discuss them on the Lean Zulip before building much on top.
+The definitions are a first proposal: discuss them on the Lean Zulip before building much on top.
 -/
 
 namespace TopologicalAlgebra
