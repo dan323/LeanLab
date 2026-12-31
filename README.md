@@ -41,6 +41,8 @@ Proved, with no `sorry`:
 | Spectrum of preconnectedness; anti-preconnected means totally disconnected | `Topology/Anti/Preconnected.lean` |
 | Excluded set, included set and partition topologies | `Topology/Examples/SetTopologies.lean`, `Partition.lean` |
 | Compactness of cardinal κ | `Topology/Compactness/Cardinal.lean` |
+| Cocardinal topology; κ-compactness of the example topologies | `Topology/Examples/Cocardinal.lean` |
+| Spectra of submaximal, scattered, regular, completely regular and locally finite spaces | `Topology/Anti/Spectra.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
