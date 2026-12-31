@@ -6,7 +6,15 @@ Authors: dan323
 import TopologicalAlgebra.Group.Paratopological
 import TopologicalAlgebra.Group.Roelcke
 import TopologicalAlgebra.Loop.Basic
+import TopologicalAlgebra.Loop.Ordered
+import TopologicalAlgebra.Topology.Anti.Compact
+import TopologicalAlgebra.Topology.Anti.Connected
+import TopologicalAlgebra.Topology.Anti.Hyperconnected
+import TopologicalAlgebra.Topology.Anti.Property
+import TopologicalAlgebra.Topology.Examples.Cocountable
+import TopologicalAlgebra.Topology.Examples.CocountablePoint
+import TopologicalAlgebra.Topology.Examples.DoubledSequence
 import TopologicalAlgebra.Topology.FunctionAlgebra
 import TopologicalAlgebra.Topology.SeparateContinuity
-import TopologicalAlgebra.Loop.Ordered
+import TopologicalAlgebra.Topology.Separation.KC
 import TopologicalAlgebra.Uniform.Cover

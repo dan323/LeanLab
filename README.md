@@ -10,14 +10,7 @@ Anti-properties of topological spaces. The *spectrum* of a property `P` is the c
 every topology has `P`. A space is *anti-`P`* if every subspace with `P` has its underlying set in the
 spectrum of `P`.
 
-| # | Goal | File |
-|---|------|------|
-| 1 | Spectrum and anti-property for homeomorphism-invariant properties; spectrum of compactness is the finite sets | `Topology/AntiProperty.lean` |
-| 2 | Anti-compact spaces: discrete spaces and the cocountable topology on an uncountable set are examples | `Topology/AntiCompact.lean` |
-| 3 | KC and US spaces: T2 ⇒ KC ⇒ US ⇒ T1; for anti-compact spaces, KC ⇔ T1 | `Topology/KC.lean` |
-| 4 | Anti-hyperconnected ⇔ T1 and quasi-sober; T2 ⇒ locally T2 ⇒ anti-hyperconnected | `Topology/AntiHyperconnected.lean` |
-| 5 | Anti-ultraconnected ⇔ T1; anti-sober ⇔ indiscrete | `Topology/AntiConnected.lean` |
-| 6 | Counterexamples showing the implications in goals 3 and 4 do not reverse | `Topology/AntiExamples.lean` |
+All the goals for this topic are done; no new ones are set.
 
 Not planned: the anti-Lindelöf results that depend on whether countable choice holds, since Mathlib
 assumes choice.
@@ -33,6 +26,12 @@ Proved, with no `sorry`:
 | Roelcke uniformity | `Group/Roelcke.lean` |
 | Ordered loops | `Loop/Ordered.lean` |
 | Uniform covers | `Uniform/Cover.lean` |
+| Spectrum and anti-property; spectrum of compactness | `Topology/Anti/Property.lean` |
+| Anti-compact spaces | `Topology/Anti/Compact.lean` |
+| KC and US spaces | `Topology/Separation/KC.lean` |
+| Anti-hyperconnected spaces | `Topology/Anti/Hyperconnected.lean` |
+| Anti-ultraconnected and anti-sober spaces | `Topology/Anti/Connected.lean` |
+| Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
 
