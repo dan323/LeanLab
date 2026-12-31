@@ -19,7 +19,7 @@ Two separation properties between T₂ and T₁.
 
 * T₂ ⇒ KC ⇒ US ⇒ T₁, as instances.
 * `AntiCompactSpace.kcSpace_iff_t1Space`: for anti-compact spaces, KC and T₁ are equivalent.
-* The one-point compactification of a T₂ space is US. It is not KC if the space is anti-compact
+* The one-point compactification of a KC space is US. It is not KC if the space is anti-compact
   and not discrete.
 -/
 
@@ -75,8 +75,8 @@ theorem AntiCompactSpace.kcSpace_iff_t1Space {X : Type u} [TopologicalSpace X]
 
 /-! ### One-point compactifications -/
 
-/-- The one-point compactification of a Hausdorff space is US. -/
-theorem usSpace_onePoint {Y : Type*} [TopologicalSpace Y] [T2Space Y] :
+/-- The one-point compactification of a KC space is US. -/
+theorem usSpace_onePoint {Y : Type*} [TopologicalSpace Y] [KCSpace Y] :
     USSpace (OnePoint Y) := by
   -- A sequence cannot converge both to a point of `Y` and to `∞`.
   have key : ∀ (f : ℕ → OnePoint Y) (a : Y),
@@ -91,7 +91,7 @@ theorem usSpace_onePoint {Y : Type*} [TopologicalSpace Y] [T2Space Y] :
       exact (ha.comp (tendsto_add_atTop_nat N)).congr fun n ↦ (hg n).symm
     have hK : IsCompact (insert a (range g)) := hga.isCompact_insert_range
     have hmem : ((↑) '' insert a (range g) : Set (OnePoint Y))ᶜ ∈ 𝓝 OnePoint.infty :=
-      (OnePoint.isOpen_compl_image_coe.2 ⟨hK.isClosed, hK⟩).mem_nhds
+      (OnePoint.isOpen_compl_image_coe.2 ⟨KCSpace.isClosed_of_isCompact _ hK, hK⟩).mem_nhds
         OnePoint.infty_notMem_image_coe
     obtain ⟨n, hn⟩ := ((hinf.comp (tendsto_add_atTop_nat N)).eventually hmem).exists
     exact hn ⟨g n, mem_insert_of_mem _ (mem_range_self n), hg n⟩
@@ -105,15 +105,17 @@ theorem usSpace_onePoint {Y : Type*} [TopologicalSpace Y] [T2Space Y] :
     induction y using OnePoint.rec with
     | infty => exact (key f a hx hy).elim
     | coe b =>
-      by_contra hab
-      obtain ⟨U, V, hU, hV, ha, hb, hUV⟩ := t2_separation fun h ↦ hab (congrArg _ h)
-      have hU' := (OnePoint.isOpen_image_coe.2 hU).mem_nhds (mem_image_of_mem _ ha)
-      have hV' := (OnePoint.isOpen_image_coe.2 hV).mem_nhds (mem_image_of_mem _ hb)
-      obtain ⟨n, ⟨u, hu, hun⟩, v, hv, hvn⟩ := ((hx.eventually hU').and (hy.eventually hV')).exists
-      have huv : u = v := OnePoint.coe_injective (hun.trans hvn.symm)
-      exact Set.disjoint_left.1 hUV hu (huv ▸ hv)
+      -- Pull a tail of the sequence back to `Y`, which is US.
+      obtain ⟨N, hN⟩ := eventually_atTop.1
+        (hx (OnePoint.isOpen_range_coe.mem_nhds (mem_range_self a)))
+      choose g hg using fun n ↦ hN (n + N) (Nat.le_add_left N n)
+      have pull : ∀ c : Y, Tendsto f atTop (𝓝 (c : OnePoint Y)) → Tendsto g atTop (𝓝 c) := by
+        intro c hc
+        refine (OnePoint.isOpenEmbedding_coe.tendsto_nhds_iff).2 ?_
+        exact (hc.comp (tendsto_add_atTop_nat N)).congr fun n ↦ (hg n).symm
+      exact congrArg _ (USSpace.eq_of_tendsto g a b (pull a hx) (pull b hy))
 
-instance {Y : Type*} [TopologicalSpace Y] [T2Space Y] : USSpace (OnePoint Y) := usSpace_onePoint
+instance {Y : Type*} [TopologicalSpace Y] [KCSpace Y] : USSpace (OnePoint Y) := usSpace_onePoint
 
 /-- The one-point compactification of an anti-compact space which is not discrete is not KC. -/
 theorem not_kcSpace_onePoint {Y : Type u} [TopologicalSpace Y] (h : AntiCompactSpace Y)
