@@ -23,6 +23,7 @@ import TopologicalAlgebra.Topology.Compactness.Cardinal
 import TopologicalAlgebra.Topology.Compactness.HClosed
 import TopologicalAlgebra.Topology.Compactness.Metacompact
 import TopologicalAlgebra.Topology.Compactness.Pseudocompact
+import TopologicalAlgebra.Topology.Countability.PSpace
 import TopologicalAlgebra.Topology.Density.Door
 import TopologicalAlgebra.Topology.Density.Luzin
 import TopologicalAlgebra.Topology.Density.Resolvable
