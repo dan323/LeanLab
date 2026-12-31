@@ -45,6 +45,8 @@ Proved, with no `sorry`:
 | Spectra of submaximal, scattered, regular, completely regular and locally finite spaces | `Topology/Anti/Spectra.lean` |
 | Local compactness, scatteredness and κ-compactness of the example topologies | `Topology/Examples/Properties.lean` |
 | Door and nodec spaces | `Topology/Density/Door.lean` |
+| Pseudocompact spaces | `Topology/Compactness/Pseudocompact.lean` |
+| Semiregular spaces | `Topology/Separation/Semiregular.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
