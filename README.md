@@ -52,6 +52,7 @@ Proved, with no `sorry`:
 | Spectra of sequential and Fréchet-Urysohn spaces | `Topology/Anti/Sequential.lean` |
 | The semiregularization of a topology | `Topology/Separation/Semiregularization.lean` |
 | Examples showing that compactness-like and regularity implications are strict | `Topology/Examples/Strictness.lean` |
+| Metacompact spaces; spectra of metacompactness and paracompactness | `Topology/Compactness/Metacompact.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
