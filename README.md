@@ -31,6 +31,7 @@ Proved, with no `sorry`:
 | KC and US spaces | `Topology/Separation/KC.lean` |
 | Anti-hyperconnected spaces | `Topology/Anti/Hyperconnected.lean` |
 | Anti-ultraconnected and anti-sober spaces | `Topology/Anti/Connected.lean` |
+| Anti-normal spaces: only one is outside the spectrum | `Topology/Anti/Normal.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo

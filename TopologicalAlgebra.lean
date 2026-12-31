@@ -10,6 +10,7 @@ import TopologicalAlgebra.Loop.Ordered
 import TopologicalAlgebra.Topology.Anti.Compact
 import TopologicalAlgebra.Topology.Anti.Connected
 import TopologicalAlgebra.Topology.Anti.Hyperconnected
+import TopologicalAlgebra.Topology.Anti.Normal
 import TopologicalAlgebra.Topology.Anti.Property
 import TopologicalAlgebra.Topology.Examples.Cocountable
 import TopologicalAlgebra.Topology.Examples.CocountablePoint
