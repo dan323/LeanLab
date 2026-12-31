@@ -38,6 +38,7 @@ import TopologicalAlgebra.Topology.Examples.Strictness
 import TopologicalAlgebra.Topology.FunctionAlgebra
 import TopologicalAlgebra.Topology.Local.Property
 import TopologicalAlgebra.Topology.SeparateContinuity
+import TopologicalAlgebra.Topology.Separation.Developable
 import TopologicalAlgebra.Topology.Separation.KC
 import TopologicalAlgebra.Topology.Separation.Semiregular
 import TopologicalAlgebra.Topology.Separation.Semiregularization
