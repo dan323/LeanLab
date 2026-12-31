@@ -9,11 +9,13 @@ import TopologicalAlgebra.Loop.Basic
 import TopologicalAlgebra.Loop.Ordered
 import TopologicalAlgebra.Topology.Anti.Compact
 import TopologicalAlgebra.Topology.Anti.Connected
+import TopologicalAlgebra.Topology.Anti.Disconnected
 import TopologicalAlgebra.Topology.Anti.Hyperconnected
 import TopologicalAlgebra.Topology.Anti.Normal
 import TopologicalAlgebra.Topology.Anti.Preconnected
 import TopologicalAlgebra.Topology.Anti.Property
 import TopologicalAlgebra.Topology.Anti.Separation
+import TopologicalAlgebra.Topology.Anti.Sequential
 import TopologicalAlgebra.Topology.Anti.Spectra
 import TopologicalAlgebra.Topology.ClosureComplement
 import TopologicalAlgebra.Topology.Compactness.Cardinal
