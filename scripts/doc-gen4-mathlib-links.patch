@@ -1,0 +1,34 @@
+diff --git a/DocGen4/Output/Base.lean b/DocGen4/Output/Base.lean
+index bd7e695..793dd6a 100644
+--- a/DocGen4/Output/Base.lean
++++ b/DocGen4/Output/Base.lean
+@@ -186,7 +186,12 @@ Returns the doc-gen4 link to a module name.
+ -/
+ def moduleNameToLink (n : Name) : BaseHtmlM String := do
+   let parts := n.components.map (Name.toString (escape := False))
+-  return (← getRoot) ++ (parts.intersperse "/").foldl (· ++ ·) "" ++ ".html"
++  -- Modules of the dependencies are not documented here: link to the Mathlib documentation.
++  let external := [`Mathlib, `Init, `Std, `Lean, `Lake, `Batteries, `Aesop, `Qq, `ProofWidgets,
++    `Plausible, `ImportGraph, `LeanSearchClient, `Cli].contains n.getRoot
++  let base ← if external then pure "https://leanprover-community.github.io/mathlib4_docs/"
++    else getRoot
++  return base ++ (parts.intersperse "/").foldl (· ++ ·) "" ++ ".html"
+ 
+ /--
+ Returns the HTML doc-gen4 link to a module name.
+@@ -368,8 +373,13 @@ partial def renderedCodeToHtmlAux (code : RenderedCode) : HtmlM (Bool × Array H
+               -- Step 3: Give up
+               return (innerHasAnchor, fn innerHtml)
+           | none =>
+-            -- Step 3: Give up
+-            return (innerHasAnchor, fn innerHtml)
++            -- Step 3: the name is from a dependency, so look it up in the Mathlib documentation
++            if innerHasAnchor then
++              return (true, innerHtml)
++            else
++              let link := "https://leanprover-community.github.io/mathlib4_docs/find/?pattern="
++                ++ name.toString (escape := false) ++ "#doc"
++              return (true, #[html%{<a href={link}>{innerHtml}</a>}])
+     | .sort _ =>
+       let link := s!"{← getRoot}foundational_types.html"
+       -- Avoid nested anchors
