@@ -58,6 +58,7 @@ Proved, with no `sorry`:
 | Weight, density and cellularity | `Topology/CardinalFunctions.lean` |
 | P-spaces: T₁ ones are anti-compact, first countable ones discrete; spectrum | [Topology/Countability/PSpace.lean](TopologicalAlgebra/Topology/Countability/PSpace.lean) |
 | Minimal Hausdorff spaces: Katětov’s theorem (H-closed and semiregular) | [Topology/Separation/MinimalHausdorff.lean](TopologicalAlgebra/Topology/Separation/MinimalHausdorff.lean) |
+| Network weight and character; compact Hausdorff spaces have weight equal to network weight | [Topology/CardinalNetwork.lean](TopologicalAlgebra/Topology/CardinalNetwork.lean) |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo

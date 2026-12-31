@@ -18,6 +18,7 @@ import TopologicalAlgebra.Topology.Anti.Separation
 import TopologicalAlgebra.Topology.Anti.Sequential
 import TopologicalAlgebra.Topology.Anti.Spectra
 import TopologicalAlgebra.Topology.CardinalFunctions
+import TopologicalAlgebra.Topology.CardinalNetwork
 import TopologicalAlgebra.Topology.ClosureComplement
 import TopologicalAlgebra.Topology.Compactness.Cardinal
 import TopologicalAlgebra.Topology.Compactness.HClosed
