@@ -7,6 +7,7 @@ import TopologicalAlgebra.Group.Paratopological
 import TopologicalAlgebra.Group.Roelcke
 import TopologicalAlgebra.Loop.Basic
 import TopologicalAlgebra.Loop.Ordered
+import TopologicalAlgebra.Loop.Pseudometric
 import TopologicalAlgebra.Topology.Anti.Compact
 import TopologicalAlgebra.Topology.Anti.Connected
 import TopologicalAlgebra.Topology.Anti.Disconnected
