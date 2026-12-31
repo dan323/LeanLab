@@ -12,6 +12,9 @@ A space is *pseudocompact* if every continuous real function on it has bounded r
 
 ## Main results
 
+* Countably compact ⇒ feebly compact ⇒ pseudocompact, where a space is *feebly compact* if it has
+  no infinite locally finite sequence of nonempty open sets.
+
 * Countably compact spaces, and hence compact ones, are pseudocompact; so are preirreducible ones.
 * Continuous images of pseudocompact spaces are pseudocompact.
 * The spectrum of pseudocompactness consists of the finite types.
@@ -40,6 +43,37 @@ instance (priority := 100) [CountablyCompactSpace X] : PseudocompactSpace X := b
   refine isBounded_iff_forall_norm_le.2 ⟨n, ?_⟩
   rintro _ ⟨x, rfl⟩
   exact (hn (mem_univ x)).le
+
+/-- A space is feebly compact if no sequence of nonempty open sets is locally finite. -/
+class FeeblyCompactSpace (X : Type u) [TopologicalSpace X] : Prop where
+  not_locallyFinite : ∀ U : ℕ → Set X, (∀ n, IsOpen (U n)) → (∀ n, (U n).Nonempty) →
+    ¬ LocallyFinite U
+
+instance (priority := 100) [CountablyCompactSpace X] : FeeblyCompactSpace X := by
+  refine ⟨fun U _ hne hlf ↦ ?_⟩
+  choose x hx using hne
+  -- A cluster point of the chosen points has no neighbourhood meeting only finitely many sets.
+  obtain ⟨a, -, ha⟩ := isCountablyCompact_iff_seq_clusterPt.1
+    CountablyCompactSpace.isCountablyCompact_univ x (Filter.Eventually.of_forall fun _ ↦ mem_univ _)
+  obtain ⟨V, hV, hfin⟩ := hlf a
+  obtain ⟨N, hN⟩ := hfin.bddAbove
+  obtain ⟨n, hn, hxn⟩ := Filter.frequently_atTop.1 (mapClusterPt_iff_frequently.1 ha V hV) (N + 1)
+  exact Nat.not_succ_le_self N (hn.trans (hN ⟨x n, hx n, hxn⟩))
+
+instance (priority := 100) [FeeblyCompactSpace X] : PseudocompactSpace X := by
+  refine ⟨fun f hf ↦ isBounded_iff_forall_norm_le.2 (by_contra fun h ↦ ?_)⟩
+  push Not at h
+  -- Otherwise the sets where `n < |f|` are nonempty, open and locally finite.
+  refine FeeblyCompactSpace.not_locallyFinite (fun n : ℕ ↦ {x : X | (n : ℝ) < |f x|})
+    (fun n ↦ isOpen_lt continuous_const hf.abs) (fun n ↦ ?_) fun a ↦ ?_
+  · obtain ⟨_, ⟨x, rfl⟩, hx⟩ := h n
+    exact ⟨x, hx⟩
+  obtain ⟨N, hN⟩ := exists_nat_gt (|f a| + 1)
+  refine ⟨{x | |f x| < |f a| + 1}, (isOpen_lt hf.abs continuous_const).mem_nhds
+    (lt_add_one |f a|), (finite_Iio N).subset fun n ⟨x, hnx, hxa⟩ ↦ ?_⟩
+  have hlt : (n : ℝ) < N := (show (n : ℝ) < |f x| from hnx).trans
+    ((show |f x| < |f a| + 1 from hxa).trans hN)
+  exact Nat.cast_lt.1 hlt
 
 /-- On a preirreducible space every continuous real function is constant. -/
 instance (priority := 100) [PreirreducibleSpace X] : PseudocompactSpace X := by
