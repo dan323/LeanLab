@@ -14,6 +14,7 @@ A space is *pseudocompact* if every continuous real function on it has bounded r
 
 * Countably compact ⇒ feebly compact ⇒ pseudocompact, where a space is *feebly compact* if it has
   no infinite locally finite sequence of nonempty open sets.
+* For completely regular spaces, feebly compact and pseudocompact are the same.
 
 * Countably compact spaces, and hence compact ones, are pseudocompact; so are preirreducible ones.
 * Continuous images of pseudocompact spaces are pseudocompact.
@@ -84,6 +85,32 @@ instance (priority := 100) [PreirreducibleSpace X] : PseudocompactSpace X := by
   obtain ⟨z, hzU, hzV⟩ := nonempty_preirreducible_inter (hU.preimage hf) (hV.preimage hf)
     ⟨x, hx⟩ ⟨y, hy⟩
   exact disjoint_left.1 hUV hzU hzV
+
+/-- A completely regular pseudocompact space is feebly compact. -/
+instance (priority := 100) [CompletelyRegularSpace X] [PseudocompactSpace X] :
+    FeeblyCompactSpace X := by
+  refine ⟨fun U hU hne hlf ↦ ?_⟩
+  choose x hx using hne
+  -- A bump function of height `n` at `x n`, supported in `U n`.
+  have bump : ∀ n : ℕ, ∃ g : X → ℝ, Continuous g ∧ g (x n) = n ∧ (∀ y, 0 ≤ g y) ∧
+      Function.support g ⊆ U n := by
+    intro n
+    obtain ⟨f, hf, hfx, hf1⟩ := CompletelyRegularSpace.completely_regular (x n) (U n)ᶜ
+      (hU n).isClosed_compl (fun h ↦ h (hx n))
+    refine ⟨fun y ↦ n * (1 - (f y : ℝ)),
+      continuous_const.mul (continuous_const.sub (continuous_subtypeVal.comp hf)),
+      by simp [hfx], fun y ↦ mul_nonneg n.cast_nonneg (sub_nonneg.2 (f y).property.2),
+      fun y hy ↦ by_contra fun hyU ↦ hy ?_⟩
+    simp [hf1 hyU]
+  choose g hg hgx hg0 hsupp using bump
+  -- Their locally finite sum is continuous and unbounded.
+  have hlfs : LocallyFinite fun n ↦ Function.support (g n) := hlf.subset hsupp
+  obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.1
+    (PseudocompactSpace.isBounded_range _ (continuous_finsum hg hlfs))
+  obtain ⟨n, hn⟩ := exists_nat_gt C
+  have hle : (n : ℝ) ≤ ∑ᶠ m, g m (x n) :=
+    (hgx n).symm.le.trans (single_le_finsum n (hlfs.point_finite (x n)) fun m ↦ hg0 m (x n))
+  exact (hn.trans_le hle).not_ge ((le_abs_self _).trans (hC _ (mem_range_self (x n))))
 
 theorem PseudocompactSpace.of_surjective [PseudocompactSpace X] {f : X → Y} (hf : Continuous f)
     (hs : Function.Surjective f) : PseudocompactSpace Y := by

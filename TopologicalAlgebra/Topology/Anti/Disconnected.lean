@@ -15,6 +15,8 @@ import TopologicalAlgebra.Topology.Examples.SetTopologies
 * Extremally disconnected spaces have the types with at most two points as spectrum.
 * Totally separated and perfectly normal spaces have the types with at most one point.
 * The anti-totally separated spaces are those whose open sets are nested.
+* The anti-perfectly normal spaces are the T₀ spaces in which any two points are comparable in the
+  specialization order.
 -/
 
 open Set Topology
@@ -87,5 +89,69 @@ theorem inSpectrum_perfectlyNormalSpace_iff :
         exact this ▸ isOpen_univ
     have : DiscreteTopology X := discreteTopology_iff_forall_isOpen.2 hopen
     exact { closed_gdelta := fun s _ ↦ (hopen s).isGδ }
+
+/-- A space is anti-perfectly normal iff it is T₀ and specialization compares any two points. -/
+theorem anti_perfectlyNormalSpace_iff [TopologicalSpace X] :
+    Anti (fun Y [TopologicalSpace Y] ↦ PerfectlyNormalSpace Y) X ↔
+      T0Space X ∧ ∀ x y : X, x ⤳ y ∨ y ⤳ x := by
+  constructor
+  · intro h
+    -- A two-point subspace which is indiscrete or discrete is perfectly normal.
+    have pair : ∀ x y : X, x ≠ y →
+        ¬ PerfectlyNormalSpace ({x, y} : Set X) := fun x y hxy hpn ↦ by
+      have := inSpectrum_perfectlyNormalSpace_iff.1 (h _ hpn)
+      exact hxy ((Set.subsingleton_coe _).1 this (mem_insert _ _) (mem_insert_of_mem _ rfl))
+    refine ⟨⟨fun x y hxy ↦ by_contra fun hne ↦ pair x y hne ?_⟩, fun x y ↦ ?_⟩
+    · have hall : ∀ a b : ({x, y} : Set X), Inseparable a b := by
+        rintro ⟨a, ha⟩ ⟨b, hb⟩
+        rw [subtype_inseparable_iff]
+        rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+        exacts [Inseparable.refl _, hxy, hxy.symm, Inseparable.refl _]
+      -- In an indiscrete space every closed set is empty or everything.
+      have hclosed : ∀ C : Set ({x, y} : Set X), IsClosed C → C = ∅ ∨ C = univ := by
+        intro C hC
+        rcases C.eq_empty_or_nonempty with rfl | ⟨c, hc⟩
+        · exact Or.inl rfl
+        exact Or.inr (eq_univ_of_forall fun d ↦ (hall c d).specializes.mem_closed hC hc)
+      have : NormalSpace ({x, y} : Set X) := by
+        refine ⟨fun C D hC hD hCD ↦ ?_⟩
+        rcases hclosed C hC with rfl | rfl
+        · exact ⟨∅, univ, isOpen_empty, isOpen_univ, Subset.rfl, subset_univ _, empty_disjoint _⟩
+        rw [univ_disjoint] at hCD
+        subst hCD
+        exact ⟨univ, ∅, isOpen_univ, isOpen_empty, Subset.rfl, Subset.rfl, disjoint_empty _⟩
+      refine { closed_gdelta := fun C hC ↦ ?_ }
+      rcases hclosed C hC with rfl | rfl
+      exacts [isOpen_empty.isGδ, isOpen_univ.isGδ]
+    · by_cases hxy : x = y
+      · exact Or.inl (hxy ▸ specializes_refl x)
+      by_contra hc
+      rw [not_or] at hc
+      refine pair x y hxy ?_
+      -- Neither point specializes to the other, so the subspace is T₁, hence discrete.
+      have : T1Space ({x, y} : Set X) := by
+        refine t1Space_iff_specializes_imp_eq.2 fun a b hab ↦ ?_
+        rw [subtype_specializes_iff] at hab
+        obtain ⟨a, ha⟩ := a
+        obtain ⟨b, hb⟩ := b
+        rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+        exacts [rfl, (hc.1 hab).elim, (hc.2 hab).elim, rfl]
+      have : DiscreteTopology ({x, y} : Set X) := inferInstance
+      exact { closed_gdelta := fun C _ ↦ (isOpen_discrete C).isGδ }
+  · rintro ⟨_, hcomp⟩ s hs
+    refine inSpectrum_perfectlyNormalSpace_iff.2 ⟨fun a b ↦ by_contra fun hab ↦ ?_⟩
+    -- The closure of the more special point is a Gδ set, so it contains the other point too.
+    have key : ∀ a b : s, a ≠ b → (a : X) ⤳ b → False := by
+      intro a b hab h
+      have hsp : a ⤳ b := (subtype_specializes_iff a b).2 h
+      obtain ⟨T, hTo, -, hT⟩ := PerfectlyNormalSpace.closed_gdelta
+        (isClosed_closure (s := ({b} : Set s)))
+      have ha : a ∈ closure ({b} : Set s) := by
+        rw [hT]
+        refine mem_sInter.2 fun U hU ↦ hsp.mem_open (hTo U hU) ?_
+        exact mem_sInter.1 (hT ▸ subset_closure rfl : b ∈ ⋂₀ T) U hU
+      exact hab (hsp.antisymm (specializes_iff_mem_closure.2 ha)).eq
+    rcases hcomp a b with h | h
+    exacts [key a b hab h, key b a (Ne.symm hab) h]
 
 end TopologicalAlgebra
