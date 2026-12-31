@@ -16,6 +16,7 @@ import TopologicalAlgebra.Topology.Anti.Property
 import TopologicalAlgebra.Topology.Anti.Separation
 import TopologicalAlgebra.Topology.Anti.Spectra
 import TopologicalAlgebra.Topology.Compactness.Cardinal
+import TopologicalAlgebra.Topology.Density.Door
 import TopologicalAlgebra.Topology.Density.Luzin
 import TopologicalAlgebra.Topology.Density.Resolvable
 import TopologicalAlgebra.Topology.Density.Scattered
