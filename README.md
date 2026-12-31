@@ -48,6 +48,8 @@ Proved, with no `sorry`:
 | Pseudocompact spaces | `Topology/Compactness/Pseudocompact.lean` |
 | Semiregular spaces | `Topology/Separation/Semiregular.lean` |
 | Kuratowski closure-complement theorem | `Topology/ClosureComplement.lean` |
+| Spectra of extremally disconnected, totally separated and perfectly normal spaces | `Topology/Anti/Disconnected.lean` |
+| Spectra of sequential and Fréchet-Urysohn spaces | `Topology/Anti/Sequential.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
