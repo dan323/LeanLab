@@ -55,6 +55,7 @@ Proved, with no `sorry`:
 | Metacompact spaces; spectra of metacompactness and paracompactness | `Topology/Compactness/Metacompact.lean` |
 | H-closed spaces | `Topology/Compactness/HClosed.lean` |
 | Developable and Moore spaces | `Topology/Separation/Developable.lean` |
+| Weight, density and cellularity | `Topology/CardinalFunctions.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
