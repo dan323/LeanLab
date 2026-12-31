@@ -15,6 +15,7 @@ import TopologicalAlgebra.Topology.Anti.Preconnected
 import TopologicalAlgebra.Topology.Anti.Property
 import TopologicalAlgebra.Topology.Anti.Separation
 import TopologicalAlgebra.Topology.Anti.Spectra
+import TopologicalAlgebra.Topology.ClosureComplement
 import TopologicalAlgebra.Topology.Compactness.Cardinal
 import TopologicalAlgebra.Topology.Compactness.Pseudocompact
 import TopologicalAlgebra.Topology.Density.Door
