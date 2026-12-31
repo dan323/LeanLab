@@ -11,8 +11,10 @@ import TopologicalAlgebra.Topology.Anti.Compact
 import TopologicalAlgebra.Topology.Anti.Connected
 import TopologicalAlgebra.Topology.Anti.Hyperconnected
 import TopologicalAlgebra.Topology.Anti.Normal
+import TopologicalAlgebra.Topology.Anti.Preconnected
 import TopologicalAlgebra.Topology.Anti.Property
 import TopologicalAlgebra.Topology.Anti.Separation
+import TopologicalAlgebra.Topology.Compactness.Cardinal
 import TopologicalAlgebra.Topology.Density.Luzin
 import TopologicalAlgebra.Topology.Density.Resolvable
 import TopologicalAlgebra.Topology.Density.Scattered
@@ -20,6 +22,8 @@ import TopologicalAlgebra.Topology.Examples.Cocountable
 import TopologicalAlgebra.Topology.Examples.CocountablePoint
 import TopologicalAlgebra.Topology.Examples.DoubledSequence
 import TopologicalAlgebra.Topology.Examples.Homeomorphisms
+import TopologicalAlgebra.Topology.Examples.Partition
+import TopologicalAlgebra.Topology.Examples.SetTopologies
 import TopologicalAlgebra.Topology.FunctionAlgebra
 import TopologicalAlgebra.Topology.Local.Property
 import TopologicalAlgebra.Topology.SeparateContinuity

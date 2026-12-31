@@ -29,6 +29,17 @@ class UltraconnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
   nonempty_inter : ∀ s t : Set X, IsClosed s → IsClosed t → s.Nonempty → t.Nonempty →
     (s ∩ t).Nonempty
 
+/-- Ultraconnected spaces are normal: of two disjoint closed sets one is empty. -/
+instance (priority := 100) {X : Type*} [TopologicalSpace X] [UltraconnectedSpace X] :
+    NormalSpace X := by
+  refine ⟨fun s t hs ht hst ↦ ?_⟩
+  rcases s.eq_empty_or_nonempty with rfl | hs'
+  · exact ⟨∅, univ, isOpen_empty, isOpen_univ, Subset.rfl, subset_univ _, empty_disjoint _⟩
+  rcases t.eq_empty_or_nonempty with rfl | ht'
+  · exact ⟨univ, ∅, isOpen_univ, isOpen_empty, subset_univ _, Subset.rfl, disjoint_empty _⟩
+  obtain ⟨x, hxs, hxt⟩ := UltraconnectedSpace.nonempty_inter s t hs ht hs' ht'
+  exact (disjoint_left.1 hst hxs hxt).elim
+
 /-- A space is anti-ultraconnected if it is anti-`P` for `P` ultraconnectedness. -/
 def AntiUltraconnectedSpace (X : Type u) [TopologicalSpace X] : Prop :=
   Anti (fun Y [TopologicalSpace Y] ↦ UltraconnectedSpace Y) X

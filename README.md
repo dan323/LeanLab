@@ -38,6 +38,9 @@ Proved, with no `sorry`:
 | Luzin spaces | `Topology/Density/Luzin.lean` |
 | Spectra and anti-properties of T₀ to T₄ | `Topology/Anti/Separation.lean` |
 | Homeomorphisms of cofinite, cocountable, excluded set and included set topologies | `Topology/Examples/Homeomorphisms.lean` |
+| Spectrum of preconnectedness; anti-preconnected means totally disconnected | `Topology/Anti/Preconnected.lean` |
+| Excluded set, included set and partition topologies | `Topology/Examples/SetTopologies.lean`, `Partition.lean` |
+| Compactness of cardinal κ | `Topology/Compactness/Cardinal.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
