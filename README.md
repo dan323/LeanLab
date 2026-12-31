@@ -56,6 +56,7 @@ Proved, with no `sorry`:
 | H-closed spaces | `Topology/Compactness/HClosed.lean` |
 | Developable and Moore spaces | `Topology/Separation/Developable.lean` |
 | Weight, density and cellularity | `Topology/CardinalFunctions.lean` |
+| P-spaces: T₁ ones are anti-compact, first countable ones discrete; spectrum | [Topology/Countability/PSpace.lean](TopologicalAlgebra/Topology/Countability/PSpace.lean) |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
