@@ -47,6 +47,7 @@ Proved, with no `sorry`:
 | Door and nodec spaces | `Topology/Density/Door.lean` |
 | Pseudocompact spaces | `Topology/Compactness/Pseudocompact.lean` |
 | Semiregular spaces | `Topology/Separation/Semiregular.lean` |
+| Kuratowski closure-complement theorem | `Topology/ClosureComplement.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
