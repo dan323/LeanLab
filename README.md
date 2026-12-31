@@ -33,6 +33,9 @@ Proved, with no `sorry`:
 | Anti-ultraconnected and anti-sober spaces | `Topology/Anti/Connected.lean` |
 | Anti-normal spaces: only one is outside the spectrum | `Topology/Anti/Normal.lean` |
 | Local versions of properties (locally-`P`) | `Topology/Local/Property.lean` |
+| Scattered spaces | `Topology/Density/Scattered.lean` |
+| Resolvable, submaximal and anti-resolvable spaces | `Topology/Density/Resolvable.lean` |
+| Luzin spaces | `Topology/Density/Luzin.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo

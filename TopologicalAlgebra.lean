@@ -16,6 +16,9 @@ import TopologicalAlgebra.Topology.Anti.Property
 import TopologicalAlgebra.Topology.Examples.Cocountable
 import TopologicalAlgebra.Topology.Examples.CocountablePoint
 import TopologicalAlgebra.Topology.Examples.DoubledSequence
+import TopologicalAlgebra.Topology.Density.Luzin
+import TopologicalAlgebra.Topology.Density.Resolvable
+import TopologicalAlgebra.Topology.Density.Scattered
 import TopologicalAlgebra.Topology.FunctionAlgebra
 import TopologicalAlgebra.Topology.SeparateContinuity
 import TopologicalAlgebra.Topology.Separation.KC
