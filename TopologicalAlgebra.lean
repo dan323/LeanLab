@@ -32,6 +32,7 @@ import TopologicalAlgebra.Topology.Examples.Homeomorphisms
 import TopologicalAlgebra.Topology.Examples.Partition
 import TopologicalAlgebra.Topology.Examples.Properties
 import TopologicalAlgebra.Topology.Examples.SetTopologies
+import TopologicalAlgebra.Topology.Examples.Strictness
 import TopologicalAlgebra.Topology.FunctionAlgebra
 import TopologicalAlgebra.Topology.Local.Property
 import TopologicalAlgebra.Topology.SeparateContinuity
