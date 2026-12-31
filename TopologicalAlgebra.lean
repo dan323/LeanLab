@@ -19,6 +19,7 @@ import TopologicalAlgebra.Topology.Anti.Sequential
 import TopologicalAlgebra.Topology.Anti.Spectra
 import TopologicalAlgebra.Topology.ClosureComplement
 import TopologicalAlgebra.Topology.Compactness.Cardinal
+import TopologicalAlgebra.Topology.Compactness.Metacompact
 import TopologicalAlgebra.Topology.Compactness.Pseudocompact
 import TopologicalAlgebra.Topology.Density.Door
 import TopologicalAlgebra.Topology.Density.Luzin
