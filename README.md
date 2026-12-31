@@ -32,6 +32,7 @@ Proved, with no `sorry`:
 | Anti-hyperconnected spaces | `Topology/Anti/Hyperconnected.lean` |
 | Anti-ultraconnected and anti-sober spaces | `Topology/Anti/Connected.lean` |
 | Anti-normal spaces: only one is outside the spectrum | `Topology/Anti/Normal.lean` |
+| Local versions of properties (locally-`P`) | `Topology/Local/Property.lean` |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
