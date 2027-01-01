@@ -19,12 +19,16 @@ Proved, with no `sorry`. Paths are relative to `LeanLab/`.
 | Binary relations form a Kleene algebra | [Algebra/Kleene/Relation.lean](LeanLab/Algebra/Kleene/Relation.lean) |
 | Kleene algebra with tests: while programs, loop equivalences, Hoare logic, relational model | [Algebra/Kleene/Tests.lean](LeanLab/Algebra/Kleene/Tests.lean) |
 | Guarded-string model | [Algebra/Kleene/GuardedString.lean](LeanLab/Algebra/Kleene/GuardedString.lean) |
+| An equation holds in all relational models exactly when it holds for guarded strings | [Algebra/Kleene/Completeness.lean](LeanLab/Algebra/Kleene/Completeness.lean) |
 | PDL with recursive procedures: semantics, axioms, recursion rule | [Logic/PDL/Basic.lean](LeanLab/Logic/PDL/Basic.lean) |
 | A program’s relation is the union over the words of a context-free grammar | [Logic/PDL/Language.lean](LeanLab/Logic/PDL/Language.lean) |
 | Tail recursion adds nothing to PDL | [Logic/PDL/Regular.lean](LeanLab/Logic/PDL/Regular.lean) |
+| Every context-free language is a recursive program | [Logic/PDL/Expressive.lean](LeanLab/Logic/PDL/Expressive.lean) |
+| Test-free programs are equivalent exactly when their languages are equal, so validity decides context-free inclusion | [Logic/PDL/Expressive.lean](LeanLab/Logic/PDL/Expressive.lean) |
+| No finite model property: a satisfiable formula with no finite model | [Logic/PDL/FiniteModel.lean](LeanLab/Logic/PDL/FiniteModel.lean) |
 
-Not proved: completeness of Kleene algebra with tests, anything about decidability, and the failure
-of the finite model property.
+Not proved: that the axioms of Kleene algebra with tests are complete, and that context-free
+inclusion is undecidable, so no undecidability result follows yet.
 
 ## Topology and topological algebra
 
