@@ -5,8 +5,26 @@ My Lean 4 code, built on Mathlib. It is organised by subject:
 | Folder | Contents |
 |--------|----------|
 | [LeanLab/Topology](LeanLab/Topology) | General topology and uniform spaces |
-| [LeanLab/Algebra](LeanLab/Algebra) | Quasigroups and loops |
+| [LeanLab/Algebra](LeanLab/Algebra) | Quasigroups, loops and Kleene algebras |
+| [LeanLab/Logic](LeanLab/Logic) | Propositional dynamic logic with recursive procedures |
 | [LeanLab/TopologicalAlgebra](LeanLab/TopologicalAlgebra) | Topological groups and loop-valued pseudometrics |
+
+## Kleene algebra and dynamic logic
+
+Proved, with no `sorry`. Paths are relative to `LeanLab/`.
+
+| Goal | File |
+|------|------|
+| Least solutions of right-linear systems; sliding and denesting | [Algebra/Kleene/Basic.lean](LeanLab/Algebra/Kleene/Basic.lean) |
+| Binary relations form a Kleene algebra | [Algebra/Kleene/Relation.lean](LeanLab/Algebra/Kleene/Relation.lean) |
+| Kleene algebra with tests: while programs, loop equivalences, Hoare logic, relational model | [Algebra/Kleene/Tests.lean](LeanLab/Algebra/Kleene/Tests.lean) |
+| Guarded-string model | [Algebra/Kleene/GuardedString.lean](LeanLab/Algebra/Kleene/GuardedString.lean) |
+| PDL with recursive procedures: semantics, axioms, recursion rule | [Logic/PDL/Basic.lean](LeanLab/Logic/PDL/Basic.lean) |
+| A program’s relation is the union over the words of a context-free grammar | [Logic/PDL/Language.lean](LeanLab/Logic/PDL/Language.lean) |
+| Tail recursion adds nothing to PDL | [Logic/PDL/Regular.lean](LeanLab/Logic/PDL/Regular.lean) |
+
+Not proved: completeness of Kleene algebra with tests, anything about decidability, and the failure
+of the finite model property.
 
 ## Topology and topological algebra
 
