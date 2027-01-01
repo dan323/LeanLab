@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-repo="https://github.com/${GITHUB_REPOSITORY:-dan323/TopologicalAlgebra}"
+repo="https://github.com/${GITHUB_REPOSITORY:-dan323/LeanLab}"
 rev="${GITHUB_SHA:-$(git rev-parse HEAD)}"
 version="$(cut -d: -f2 lean-toolchain)"
 
@@ -22,7 +22,7 @@ lake build doc-gen4
 docgen="$PWD/.lake/packages/doc-gen4/.lake/build/bin/doc-gen4"
 
 rm -rf .lake/build/doc .lake/build/api-docs.db*
-for file in TopologicalAlgebra.lean $(find TopologicalAlgebra -name '*.lean' | sort); do
+for file in LeanLab.lean $(find LeanLab -name '*.lean' | sort); do
   module="${file%.lean}"
   lake env "$docgen" single --build .lake/build "${module//\//.}" api-docs.db "$repo/blob/$rev/$file"
 done

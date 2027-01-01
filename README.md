@@ -1,10 +1,19 @@
-# TopologicalAlgebra
+# LeanLab
 
-Topology and algebra in Lean 4 that Mathlib does not have yet.
+My Lean 4 code, built on Mathlib. It is organised by subject:
 
-The audience is narrow, so results that others can reuse in Mathlib come first.
+| Folder | Contents |
+|--------|----------|
+| [LeanLab/Topology](LeanLab/Topology) | General topology and uniform spaces |
+| [LeanLab/Algebra](LeanLab/Algebra) | Quasigroups and loops |
+| [LeanLab/TopologicalAlgebra](LeanLab/TopologicalAlgebra) | Topological groups and loop-valued pseudometrics |
 
-## Goals, in order
+## Topology and topological algebra
+
+The aim is to prove what Mathlib does not have yet. The audience is narrow, so results that others
+can reuse in Mathlib come first.
+
+### Goals, in order
 
 Anti-properties of topological spaces. The *spectrum* of a property `P` is the class of sets on which
 every topology has `P`. A space is *anti-`P`* if every subspace with `P` has its underlying set in the
@@ -15,17 +24,17 @@ All the goals for this topic are done; no new ones are set.
 Not planned: the anti-Lindelöf results that depend on whether countable choice holds, since Mathlib
 assumes choice.
 
-## Done
+### Done
 
-Proved, with no `sorry`:
+Proved, with no `sorry`. Paths are relative to `LeanLab/`.
 
 | Goal | File |
 |------|------|
-| Paratopological groups, up to Ellis's theorem | `Group/Paratopological.lean` |
-| Quasigroups and loops | `Loop/Basic.lean` |
-| Roelcke uniformity | `Group/Roelcke.lean` |
-| Ordered loops | `Loop/Ordered.lean` |
-| Uniform covers | `Uniform/Cover.lean` |
+| Paratopological groups, up to Ellis's theorem | `TopologicalAlgebra/Group/Paratopological.lean` |
+| Quasigroups and loops | `Algebra/Loop/Basic.lean` |
+| Roelcke uniformity | `TopologicalAlgebra/Group/Roelcke.lean` |
+| Ordered loops | `Algebra/Loop/Ordered.lean` |
+| Uniform covers | `Topology/Uniform/Cover.lean` |
 | Spectrum and anti-property; spectrum of compactness | `Topology/Anti/Property.lean` |
 | Anti-compact spaces | `Topology/Anti/Compact.lean` |
 | KC and US spaces | `Topology/Separation/KC.lean` |
@@ -56,10 +65,10 @@ Proved, with no `sorry`:
 | H-closed spaces | `Topology/Compactness/HClosed.lean` |
 | Developable and Moore spaces | `Topology/Separation/Developable.lean` |
 | Weight, density and cellularity | `Topology/CardinalFunctions.lean` |
-| P-spaces: T₁ ones are anti-compact, first countable ones discrete; spectrum | [Topology/Countability/PSpace.lean](TopologicalAlgebra/Topology/Countability/PSpace.lean) |
-| Minimal Hausdorff spaces: Katětov’s theorem (H-closed and semiregular) | [Topology/Separation/MinimalHausdorff.lean](TopologicalAlgebra/Topology/Separation/MinimalHausdorff.lean) |
-| Network weight and character; compact Hausdorff spaces have weight equal to network weight | [Topology/CardinalNetwork.lean](TopologicalAlgebra/Topology/CardinalNetwork.lean) |
-| Pseudometrics valued in linearly ordered loops: uniformity, balls, T₀ criterion | [Loop/Pseudometric.lean](TopologicalAlgebra/Loop/Pseudometric.lean) |
+| P-spaces: T₁ ones are anti-compact, first countable ones discrete; spectrum | [Topology/Countability/PSpace.lean](LeanLab/Topology/Countability/PSpace.lean) |
+| Minimal Hausdorff spaces: Katětov’s theorem (H-closed and semiregular) | [Topology/Separation/MinimalHausdorff.lean](LeanLab/Topology/Separation/MinimalHausdorff.lean) |
+| Network weight and character; compact Hausdorff spaces have weight equal to network weight | [Topology/CardinalNetwork.lean](LeanLab/Topology/CardinalNetwork.lean) |
+| Pseudometrics valued in linearly ordered loops: uniformity, balls, T₀ criterion | [TopologicalAlgebra/Loop/Pseudometric.lean](LeanLab/TopologicalAlgebra/Loop/Pseudometric.lean) |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
