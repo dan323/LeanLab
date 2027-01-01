@@ -21,6 +21,7 @@ import LeanLab.Logic.PDL.Regular
 import LeanLab.Logic.PDL.Undecidable
 import LeanLab.TopologicalAlgebra.Group.Paratopological
 import LeanLab.TopologicalAlgebra.Group.Roelcke
+import LeanLab.TopologicalAlgebra.Loop.Metrizability
 import LeanLab.TopologicalAlgebra.Loop.Pseudometric
 import LeanLab.Topology.Anti.Compact
 import LeanLab.Topology.Anti.Connected
@@ -33,6 +34,7 @@ import LeanLab.Topology.Anti.Separation
 import LeanLab.Topology.Anti.Sequential
 import LeanLab.Topology.Anti.Spectra
 import LeanLab.Topology.CardinalFunctions
+import LeanLab.Topology.CardinalInequalities
 import LeanLab.Topology.CardinalNetwork
 import LeanLab.Topology.ClosureComplement
 import LeanLab.Topology.Compactness.Cardinal
