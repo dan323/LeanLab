@@ -30,7 +30,7 @@ Proved, with no `sorry`. Paths are relative to `LeanLab/`.
 | String rewriting as a correspondence problem with fixed tiles | [Computability/PostCorrespondence.lean](LeanLab/Computability/PostCorrespondence.lean) |
 | Halting of Turing machines as string rewriting | [Computability/TuringRewriting.lean](LeanLab/Computability/TuringRewriting.lean) |
 | The correspondence problem is undecidable | [Computability/Undecidable.lean](LeanLab/Computability/Undecidable.lean) |
-| Disjointness of recursive programs, satisfiability and validity are undecidable | [Logic/PDL/Undecidable.lean](LeanLab/Logic/PDL/Undecidable.lean) |
+| Disjointness of recursive programs, satisfiability and validity are undecidable; halting is validity of a formula, and satisfiability is not semi-decidable | [Logic/PDL/Undecidable.lean](LeanLab/Logic/PDL/Undecidable.lean) |
 
 Not proved: that the axioms of Kleene algebra with tests are complete, and the exact degree of
 undecidability of validity.

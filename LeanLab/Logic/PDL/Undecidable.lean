@@ -15,6 +15,9 @@ import LeanLab.Logic.PDL.Expressive
   problem has no solution.
 * `PDL.exists_not_computablePred_disjoint`: so disjointness of recursive programs, which is
   disjointness of context-free languages, is undecidable.
+* `PDL.exists_halting_iff_not_satisfiable`: for each program there is a formula that is
+  unsatisfiable exactly when the program halts.
+* `PDL.exists_not_rePred_satisfiable`: so satisfiability is not even semi-decidable.
 * `PDL.exists_not_computablePred_satisfiable`, `PDL.exists_not_computablePred_valid`: and so are
   satisfiability and validity.
 -/
@@ -340,6 +343,21 @@ theorem exists_not_computablePred_disjoint :
   obtain ⟨m, k, top, bot, t, h⟩ := exists_not_computablePred_correspondence
   refine ⟨m, k, top, bot, t, fun hd ↦ h ?_⟩
   exact hd.not.of_eq fun w ↦ by rw [disjoint_tiles_iff, not_not]
+
+/-- The halting problem in PDL with recursive procedures: the `n`-th program halts exactly when
+the formula of a word computable from `n` is unsatisfiable, that is, its negation is valid. -/
+theorem exists_halting_iff_not_satisfiable :
+    ∃ (m k : ℕ) (top bot : Fin k → List (Fin m)) (t : List (Fin m)) (s : ℕ → List (Fin m)),
+      Computable s ∧ ∀ n, Halting n ↔ ¬Satisfiable (hardFormula top bot t (s n)) := by
+  obtain ⟨m, k, top, bot, t, s, hs, h⟩ := exists_correspondence_of_halting
+  exact ⟨m, k, top, bot, t, s, hs, fun n ↦ by rw [satisfiable_hard_iff, not_not, h]⟩
+
+/-- Satisfiability in PDL with recursive procedures is not semi-decidable. -/
+theorem exists_not_rePred_satisfiable :
+    ∃ (m k : ℕ) (top bot : Fin k → List (Fin m)) (t : List (Fin m)),
+      ¬REPred fun w ↦ Satisfiable (hardFormula top bot t w) := by
+  obtain ⟨m, k, top, bot, t, s, hs, h⟩ := exists_halting_iff_not_satisfiable
+  exact ⟨m, k, top, bot, t, not_rePred_of_not_halting hs fun n ↦ by rw [h, not_not]⟩
 
 /-- Satisfiability in PDL with recursive procedures is undecidable. -/
 theorem exists_not_computablePred_satisfiable :

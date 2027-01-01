@@ -14,6 +14,8 @@ correspondence problem whose tiles do not depend on `n`.
 * `exists_correspondence_of_halting`: fixed tiles, and start words computable from `n`, which have a
   solution exactly when the `n`-th program halts.
 * `not_computablePred_of_halting`: so any property of words that answers this is undecidable.
+* `not_rePred_of_not_halting`: a property of words that answers non-halting is not even
+  semi-decidable.
 * `exists_not_computablePred_correspondence`: there are fixed tiles for which no algorithm tells,
   from the start word, whether there is a solution.
 -/
@@ -37,6 +39,18 @@ theorem not_computablePred_of_halting {α : Type*} [Primcodable α] {s : ℕ →
   have := h (Encodable.encode c)
   rw [Halting, Denumerable.ofNat_encode, e] at this
   exact this.symm
+
+/-- A property of words that answers whether programs run forever is not even semi-decidable. -/
+theorem not_rePred_of_not_halting {α : Type*} [Primcodable α] {s : ℕ → α} (hs : Computable s)
+    {p : α → Prop} (h : ∀ n, p (s n) ↔ ¬Halting n) : ¬REPred p := by
+  intro hp
+  have key : REPred fun c : Nat.Partrec.Code ↦ p (s (Encodable.encode c)) :=
+    Partrec.comp hp (hs.comp Computable.encode)
+  refine ComputablePred.halting_problem_not_re 0 ?_
+  have e : (fun c : Nat.Partrec.Code ↦ p (s (Encodable.encode c))) =
+      fun c ↦ ¬(c.eval 0).Dom :=
+    funext fun c ↦ propext <| by rw [h, Halting, Denumerable.ofNat_encode]
+  exact e ▸ key
 
 /-- The correspondence problem does not change when tiles are renumbered and letters renamed. -/
 theorem correspondence_map {ι κ γ δ : Type*} (top bot : ι → List γ) (s t : List γ) (f : κ ≃ ι)
