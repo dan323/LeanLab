@@ -1,7 +1,7 @@
-name = "TopologicalAlgebra"
+name = "LeanLab"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["TopologicalAlgebra"]
+defaultTargets = ["LeanLab"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -15,4 +15,4 @@ scope = "leanprover-community"
 rev = "v4.38.0-rc2"
 
 [[lean_lib]]
-name = "TopologicalAlgebra"
+name = "LeanLab"
