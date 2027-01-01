@@ -3,8 +3,22 @@ Copyright (c) 2026 dan323. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: dan323
 -/
+import LeanLab.Algebra.Kleene.Basic
+import LeanLab.Algebra.Kleene.Completeness
+import LeanLab.Algebra.Kleene.GuardedString
+import LeanLab.Algebra.Kleene.Relation
+import LeanLab.Algebra.Kleene.Tests
 import LeanLab.Algebra.Loop.Basic
 import LeanLab.Algebra.Loop.Ordered
+import LeanLab.Computability.PostCorrespondence
+import LeanLab.Computability.TuringRewriting
+import LeanLab.Computability.Undecidable
+import LeanLab.Logic.PDL.Basic
+import LeanLab.Logic.PDL.Expressive
+import LeanLab.Logic.PDL.FiniteModel
+import LeanLab.Logic.PDL.Language
+import LeanLab.Logic.PDL.Regular
+import LeanLab.Logic.PDL.Undecidable
 import LeanLab.TopologicalAlgebra.Group.Paratopological
 import LeanLab.TopologicalAlgebra.Group.Roelcke
 import LeanLab.TopologicalAlgebra.Loop.Pseudometric

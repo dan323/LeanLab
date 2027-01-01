@@ -5,8 +5,35 @@ My Lean 4 code, built on Mathlib. It is organised by subject:
 | Folder | Contents |
 |--------|----------|
 | [LeanLab/Topology](LeanLab/Topology) | General topology and uniform spaces |
-| [LeanLab/Algebra](LeanLab/Algebra) | Quasigroups and loops |
+| [LeanLab/Algebra](LeanLab/Algebra) | Quasigroups, loops and Kleene algebras |
+| [LeanLab/Computability](LeanLab/Computability) | Post’s correspondence problem |
+| [LeanLab/Logic](LeanLab/Logic) | Propositional dynamic logic with recursive procedures |
 | [LeanLab/TopologicalAlgebra](LeanLab/TopologicalAlgebra) | Topological groups and loop-valued pseudometrics |
+
+## Kleene algebra and dynamic logic
+
+Proved, with no `sorry`. Paths are relative to `LeanLab/`.
+
+| Goal | File |
+|------|------|
+| Least solutions of right-linear systems; sliding and denesting | [Algebra/Kleene/Basic.lean](LeanLab/Algebra/Kleene/Basic.lean) |
+| Binary relations form a Kleene algebra | [Algebra/Kleene/Relation.lean](LeanLab/Algebra/Kleene/Relation.lean) |
+| Kleene algebra with tests: while programs, loop equivalences, Hoare logic, relational model | [Algebra/Kleene/Tests.lean](LeanLab/Algebra/Kleene/Tests.lean) |
+| Guarded-string model | [Algebra/Kleene/GuardedString.lean](LeanLab/Algebra/Kleene/GuardedString.lean) |
+| An equation holds in all relational models exactly when it holds for guarded strings | [Algebra/Kleene/Completeness.lean](LeanLab/Algebra/Kleene/Completeness.lean) |
+| PDL with recursive procedures: semantics, axioms, recursion rule | [Logic/PDL/Basic.lean](LeanLab/Logic/PDL/Basic.lean) |
+| A program’s relation is the union over the words of a context-free grammar | [Logic/PDL/Language.lean](LeanLab/Logic/PDL/Language.lean) |
+| Tail recursion adds nothing to PDL | [Logic/PDL/Regular.lean](LeanLab/Logic/PDL/Regular.lean) |
+| Every context-free language is a recursive program | [Logic/PDL/Expressive.lean](LeanLab/Logic/PDL/Expressive.lean) |
+| Test-free programs are equivalent exactly when their languages are equal, so validity decides context-free inclusion | [Logic/PDL/Expressive.lean](LeanLab/Logic/PDL/Expressive.lean) |
+| No finite model property: a satisfiable formula with no finite model | [Logic/PDL/FiniteModel.lean](LeanLab/Logic/PDL/FiniteModel.lean) |
+| String rewriting as a correspondence problem with fixed tiles | [Computability/PostCorrespondence.lean](LeanLab/Computability/PostCorrespondence.lean) |
+| Halting of Turing machines as string rewriting | [Computability/TuringRewriting.lean](LeanLab/Computability/TuringRewriting.lean) |
+| The correspondence problem is undecidable | [Computability/Undecidable.lean](LeanLab/Computability/Undecidable.lean) |
+| Disjointness of recursive programs, satisfiability and validity are undecidable | [Logic/PDL/Undecidable.lean](LeanLab/Logic/PDL/Undecidable.lean) |
+
+Not proved: that the axioms of Kleene algebra with tests are complete, and the exact degree of
+undecidability of validity.
 
 ## Topology and topological algebra
 
