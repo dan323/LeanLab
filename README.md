@@ -7,7 +7,7 @@ My Lean 4 code, built on Mathlib. It is organised by subject:
 | [LeanLab/Topology](LeanLab/Topology) | General topology and uniform spaces |
 | [LeanLab/Algebra](LeanLab/Algebra) | Quasigroups, loops and Kleene algebras |
 | [LeanLab/Computability](LeanLab/Computability) | Post’s correspondence problem |
-| [LeanLab/Logic](LeanLab/Logic) | Propositional dynamic logic with recursive procedures |
+| [LeanLab/Logic](LeanLab/Logic) | Propositional dynamic logic with recursive procedures; internal sets of ultraproducts |
 | [LeanLab/TopologicalAlgebra](LeanLab/TopologicalAlgebra) | Topological groups and loop-valued pseudometrics |
 
 ## Kleene algebra and dynamic logic
@@ -97,6 +97,7 @@ Proved, with no `sorry`. Paths are relative to `LeanLab/`.
 | Network weight and character; compact Hausdorff spaces have weight equal to network weight | [Topology/CardinalNetwork.lean](LeanLab/Topology/CardinalNetwork.lean) |
 | Lindelöf number, spread, extent and tightness; Pospíšil’s and Arhangel’skii’s bounds on the size of a Hausdorff space | [Topology/CardinalInequalities.lean](LeanLab/Topology/CardinalInequalities.lean) |
 | Every loop-valued pseudometric space is paracompact | [TopologicalAlgebra/Loop/Paracompact.lean](LeanLab/TopologicalAlgebra/Loop/Paracompact.lean) |
+| Internal sets of ultraproducts: countable saturation, hypernaturals, hyperfinite sets | [Logic/InternalSet.lean](LeanLab/Logic/InternalSet.lean) |
 | Order topologies: preconnected exactly when dense and complete; density read from weakly order dense sets | [Topology/Order/Connected.lean](LeanLab/Topology/Order/Connected.lean) |
 | Lower topology of a linear order: compact sets, anti-compactness, anti-hyperconnectedness | [Topology/Examples/LowerTopology.lean](LeanLab/Topology/Examples/LowerTopology.lean) |
 | Pseudometrics valued in linearly ordered loops: uniformity, balls, T₀ criterion | [TopologicalAlgebra/Loop/Pseudometric.lean](LeanLab/TopologicalAlgebra/Loop/Pseudometric.lean) |
