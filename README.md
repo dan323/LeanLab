@@ -6,6 +6,7 @@ My Lean 4 code, built on Mathlib. It is organised by subject:
 |--------|----------|
 | [LeanLab/Topology](LeanLab/Topology) | General topology and uniform spaces |
 | [LeanLab/Algebra](LeanLab/Algebra) | Quasigroups, loops and Kleene algebras |
+| [LeanLab/Computability](LeanLab/Computability) | Post’s correspondence problem |
 | [LeanLab/Logic](LeanLab/Logic) | Propositional dynamic logic with recursive procedures |
 | [LeanLab/TopologicalAlgebra](LeanLab/TopologicalAlgebra) | Topological groups and loop-valued pseudometrics |
 
@@ -26,9 +27,13 @@ Proved, with no `sorry`. Paths are relative to `LeanLab/`.
 | Every context-free language is a recursive program | [Logic/PDL/Expressive.lean](LeanLab/Logic/PDL/Expressive.lean) |
 | Test-free programs are equivalent exactly when their languages are equal, so validity decides context-free inclusion | [Logic/PDL/Expressive.lean](LeanLab/Logic/PDL/Expressive.lean) |
 | No finite model property: a satisfiable formula with no finite model | [Logic/PDL/FiniteModel.lean](LeanLab/Logic/PDL/FiniteModel.lean) |
+| String rewriting as a correspondence problem with fixed tiles | [Computability/PostCorrespondence.lean](LeanLab/Computability/PostCorrespondence.lean) |
+| Halting of Turing machines as string rewriting | [Computability/TuringRewriting.lean](LeanLab/Computability/TuringRewriting.lean) |
+| The correspondence problem is undecidable | [Computability/Undecidable.lean](LeanLab/Computability/Undecidable.lean) |
+| Disjointness of recursive programs, satisfiability and validity are undecidable | [Logic/PDL/Undecidable.lean](LeanLab/Logic/PDL/Undecidable.lean) |
 
-Not proved: that the axioms of Kleene algebra with tests are complete, and that context-free
-inclusion is undecidable, so no undecidability result follows yet.
+Not proved: that the axioms of Kleene algebra with tests are complete, and the exact degree of
+undecidability of validity.
 
 ## Topology and topological algebra
 

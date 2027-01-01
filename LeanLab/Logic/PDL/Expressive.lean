@@ -264,7 +264,8 @@ private theorem map_map {F G H : Type*} (f : F → G) (g : G → H) (t : Term F 
     (t.map f).map g = t.map (g ∘ f) := by
   induction t <;> simp only [Term.map, Function.comp_apply, *]
 
-private theorem progRel_testFree (M : Model P A W) (procs : List (Term Empty A))
+/-- A program without tests means the union of the relations of its words. -/
+theorem progRel_testFree (M : Model P A W) (procs : List (Term Empty A))
     (main : Term Empty A) :
     progRel M (procs.map (testFree P)) (testFree P main) =
       interp M.act (Language.map (Sum.map id Empty.elim) (main.lang (langDenot procs))) := by
@@ -278,10 +279,11 @@ private theorem progRel_testFree (M : Model P A W) (procs : List (Term Empty A))
   exact congrArg (fun ρ ↦ interp M.act ((main.map _).lang ρ)) (funext (langDenot_map _ procs))
 
 /-- The model whose states are words, where an action appends its letter. -/
-private def wordModel (val : P → Set (List A)) : Model P A (List A) :=
+def wordModel (val : P → Set (List A)) : Model P A (List A) :=
   ⟨val, fun a ↦ {p | p.2 = p.1 ++ [a]}⟩
 
-private abbrev letters (w : List (A ⊕ Empty)) : List A := w.map (Sum.elim id Empty.elim)
+/-- A word without tests, as a word over the actions. -/
+abbrev letters (w : List (A ⊕ Empty)) : List A := w.map (Sum.elim id Empty.elim)
 
 private theorem mem_wordRel_wordModel (val : P → Set (List A)) (w : List (A ⊕ Empty))
     (x y : List A) :
@@ -297,7 +299,8 @@ private theorem mem_wordRel_wordModel (val : P → Set (List A)) (w : List (A �
       simp [ih]
     · exact e.elim
 
-private theorem mem_progRel_wordModel (val : P → Set (List A)) (procs : List (Term Empty A))
+/-- In the model of words, a program appends one of its words. -/
+theorem mem_progRel_wordModel (val : P → Set (List A)) (procs : List (Term Empty A))
     (main : Term Empty A) (x y : List A) :
     (x, y) ∈ progRel (wordModel val) (procs.map (testFree P)) (testFree P main) ↔
       ∃ w ∈ main.lang (langDenot procs), y = x ++ letters w := by
@@ -308,7 +311,7 @@ private theorem mem_progRel_wordModel (val : P → Set (List A)) (procs : List (
   · rintro ⟨w, hw, h⟩
     exact ⟨_, ⟨w, hw, rfl⟩, (mem_wordRel_wordModel val w x y).2 h⟩
 
-private theorem letters_injective : Function.Injective (letters (A := A)) :=
+theorem letters_injective : Function.Injective (letters (A := A)) :=
   List.map_injective_iff.2 fun a b h ↦ by
     rcases a with a | e
     · rcases b with b | e

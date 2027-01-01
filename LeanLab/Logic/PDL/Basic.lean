@@ -255,6 +255,28 @@ theorem sat_box_star :
   · rintro ⟨h, h'⟩
     exact ⟨fun y hy ↦ hy ▸ h, fun z y hy hz ↦ h' y hy z hz⟩
 
+/-- Negation. -/
+def neg (φ : Formula P A) : Formula P A := .imp φ .falsum
+
+/-- Conjunction. -/
+def conj (φ ψ : Formula P A) : Formula P A := neg (.imp φ (neg ψ))
+
+/-- Some run of the program, without procedures, exists. -/
+def can (t : Term (Formula P A) A) : Formula P A := neg (.box [] t .falsum)
+
+theorem mem_sat_neg (x : W) : x ∈ (neg φ).sat M ↔ x ∉ φ.sat M := by
+  rw [neg, sat, sat, Set.union_empty, Set.mem_compl_iff]
+
+theorem mem_sat_conj (x : W) : x ∈ (conj φ ψ).sat M ↔ x ∈ φ.sat M ∧ x ∈ ψ.sat M := by
+  rw [conj, mem_sat_neg, sat, Set.mem_union, Set.mem_compl_iff, mem_sat_neg, not_or, not_not,
+    not_not]
+
+theorem mem_sat_can (t : Term (Formula P A) A) (x : W) :
+    x ∈ (can t).sat M ↔ ∃ y, (x, y) ∈ progRel M [] t := by
+  rw [can, mem_sat_neg, mem_sat_box]
+  simp only [sat, Set.mem_empty_iff_false]
+  exact ⟨fun k ↦ by_contra fun hn ↦ k fun y hy ↦ hn ⟨y, hy⟩, fun ⟨y, hy⟩ k ↦ k y hy⟩
+
 end Formula
 
 end LeanLab.PDL

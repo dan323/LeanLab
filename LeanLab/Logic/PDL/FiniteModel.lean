@@ -38,18 +38,12 @@ private def procs : List (Term (Formula Empty Bool) Bool) :=
   [.choice (.star (.call 2)) (.seq a (.seq (.call 0) b)),
     .choice a (.choice (.seq a (.call 1)) (.seq a (.seq (.call 1) b)))]
 
-private def neg (φ : Formula Empty Bool) : Formula Empty Bool := .imp φ .falsum
-
-private def and' (φ ψ : Formula Empty Bool) : Formula Empty Bool := neg (.imp φ (neg ψ))
-
-/-- Some run of the program exists. -/
-private def can (t : Term (Formula Empty Bool) Bool) : Formula Empty Bool :=
-  neg (.box [] t .falsum)
+open Formula (conj can)
 
 /-- The formula with only infinite models. -/
 def formula : Formula Empty Bool :=
-  and' (.box [] (.star a) (can a))
-    (and' (.box procs (.call 1) (can b)) (.box procs (.call 0) (.box [] b .falsum)))
+  conj (.box [] (.star a) (can a))
+    (conj (.box procs (.call 1) (can b)) (.box procs (.call 0) (.box [] b .falsum)))
 
 variable {W : Type} (M : Model Empty Bool W)
 
@@ -70,22 +64,6 @@ private theorem progRel_b (ps : List (Term (Formula Empty Bool) Bool)) :
 private theorem progRel_star (ps : List (Term (Formula Empty Bool) Bool)) :
     progRel M ps (.star a) = (ra M)∗ := rfl
 
-private theorem sat_neg (φ : Formula Empty Bool) (x : W) :
-    x ∈ (neg φ).sat M ↔ x ∉ φ.sat M := by
-  rw [neg, Formula.sat, Formula.sat, Set.union_empty, Set.mem_compl_iff]
-
-private theorem sat_and (φ ψ : Formula Empty Bool) (x : W) :
-    x ∈ (and' φ ψ).sat M ↔ x ∈ φ.sat M ∧ x ∈ ψ.sat M := by
-  rw [and', sat_neg, Formula.sat, Set.mem_union, Set.mem_compl_iff, sat_neg, not_or, not_not,
-    not_not]
-
-private theorem sat_can (ps : List (Term (Formula Empty Bool) Bool))
-    (t : Term (Formula Empty Bool) Bool) (x : W) (h : progRel M [] t = progRel M ps t) :
-    x ∈ (can t).sat M ↔ ∃ y, (x, y) ∈ progRel M ps t := by
-  rw [can, sat_neg, Formula.mem_sat_box, h]
-  simp only [Formula.sat, Set.mem_empty_iff_false]
-  exact ⟨fun k ↦ by_contra fun hn ↦ k fun y hy ↦ hn ⟨y, hy⟩, fun ⟨y, hy⟩ k ↦ k y hy⟩
-
 private theorem sat_formula (x : W) :
     x ∈ formula.sat M ↔
       (∀ y, (x, y) ∈ (ra M)∗ → ∃ z, (y, z) ∈ ra M) ∧
@@ -94,12 +72,13 @@ private theorem sat_formula (x : W) :
   have hbot : ∀ y : W, y ∈ (Formula.box [] b .falsum).sat M ↔ ∀ z, (y, z) ∉ rb M := fun y ↦ by
     rw [Formula.mem_sat_box, progRel_b]
     simp only [Formula.sat, Set.mem_empty_iff_false]
-  rw [formula, sat_and, sat_and, Formula.mem_sat_box, Formula.mem_sat_box, Formula.mem_sat_box,
+  rw [formula, Formula.mem_sat_conj, Formula.mem_sat_conj, Formula.mem_sat_box,
+    Formula.mem_sat_box, Formula.mem_sat_box,
     progRel_star]
   refine and_congr (forall₂_congr fun y _ ↦ ?_) (and_congr (forall₂_congr fun y _ ↦ ?_)
     (forall₂_congr fun y _ ↦ hbot y))
-  · exact sat_can M [] a y rfl
-  · exact sat_can M [] b y rfl
+  · exact Formula.mem_sat_can M a y
+  · exact Formula.mem_sat_can M b y
 
 /-! ## No finite model -/
 
