@@ -95,7 +95,9 @@ Proved, with no `sorry`. Paths are relative to `LeanLab/`.
 | P-spaces: T₁ ones are anti-compact, first countable ones discrete; spectrum | [Topology/Countability/PSpace.lean](LeanLab/Topology/Countability/PSpace.lean) |
 | Minimal Hausdorff spaces: Katětov’s theorem (H-closed and semiregular) | [Topology/Separation/MinimalHausdorff.lean](LeanLab/Topology/Separation/MinimalHausdorff.lean) |
 | Network weight and character; compact Hausdorff spaces have weight equal to network weight | [Topology/CardinalNetwork.lean](LeanLab/Topology/CardinalNetwork.lean) |
+| Lindelöf number, spread, extent and tightness; Pospíšil’s and Arhangel’skii’s bounds on the size of a Hausdorff space | [Topology/CardinalInequalities.lean](LeanLab/Topology/CardinalInequalities.lean) |
 | Pseudometrics valued in linearly ordered loops: uniformity, balls, T₀ criterion | [TopologicalAlgebra/Loop/Pseudometric.lean](LeanLab/TopologicalAlgebra/Loop/Pseudometric.lean) |
+| A loop-valued pseudometric space is pseudometrizable or a P-space, as the loop has a countable scale or not; compact metric ones are always metrizable | [TopologicalAlgebra/Loop/Metrizability.lean](LeanLab/TopologicalAlgebra/Loop/Metrizability.lean) |
 | Counterexamples: the KC and locally T₂ implications do not reverse | `Topology/Examples/` |
 
 ## Already in Mathlib: do not redo
