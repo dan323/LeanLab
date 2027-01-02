@@ -51,12 +51,14 @@ import LeanLab.Topology.Examples.Cocountable
 import LeanLab.Topology.Examples.CocountablePoint
 import LeanLab.Topology.Examples.DoubledSequence
 import LeanLab.Topology.Examples.Homeomorphisms
+import LeanLab.Topology.Examples.LowerTopology
 import LeanLab.Topology.Examples.Partition
 import LeanLab.Topology.Examples.Properties
 import LeanLab.Topology.Examples.SetTopologies
 import LeanLab.Topology.Examples.Strictness
 import LeanLab.Topology.FunctionAlgebra
 import LeanLab.Topology.Local.Property
+import LeanLab.Topology.Order.Connected
 import LeanLab.Topology.SeparateContinuity
 import LeanLab.Topology.Separation.Developable
 import LeanLab.Topology.Separation.KC
