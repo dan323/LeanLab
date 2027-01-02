@@ -22,6 +22,7 @@ import LeanLab.Logic.PDL.Undecidable
 import LeanLab.TopologicalAlgebra.Group.Paratopological
 import LeanLab.TopologicalAlgebra.Group.Roelcke
 import LeanLab.TopologicalAlgebra.Loop.Metrizability
+import LeanLab.TopologicalAlgebra.Loop.Paracompact
 import LeanLab.TopologicalAlgebra.Loop.Pseudometric
 import LeanLab.Topology.Anti.Compact
 import LeanLab.Topology.Anti.Connected
