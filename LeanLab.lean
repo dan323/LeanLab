@@ -13,6 +13,7 @@ import LeanLab.Algebra.Loop.Ordered
 import LeanLab.Computability.PostCorrespondence
 import LeanLab.Computability.TuringRewriting
 import LeanLab.Computability.Undecidable
+import LeanLab.Logic.InternalSet
 import LeanLab.Logic.PDL.Basic
 import LeanLab.Logic.PDL.Expressive
 import LeanLab.Logic.PDL.FiniteModel
